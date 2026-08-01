@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 像素中文：Zpix（本地托管，避免运行时依赖外部 CDN） */
+@font-face {
+  font-family: "Zpix";
+  src: url("/fonts/Zpix.ttf") format("truetype");
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-paper: #f5f0e8;
+  --color-paper-card: #faf6ef;
+  --color-dot: #e4dccb;
+  --color-ink: #1c1911;
+  --color-ink-soft: #7a7468;
+  --color-accent: #e8634a;
+  --color-grass: #6b9e7a;
+  --color-lake: #4a7fa5;
+  --color-gold: #d4a800;
+  --color-note-yellow: #fbe8a6;
+  --color-note-green: #d9e8dd;
+  --color-note-blue: #d9e6f0;
+  --color-note-gold: #f6ecc4;
+  --font-pixel: "Zpix", "Press Start 2P", ui-monospace, monospace;
+  --font-pixel-en: "Press Start 2P", "Zpix", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  /* 奶油纸色 + 2px 点阵纹理（8px 网格的像素点，crispEdges 保证硬边不抗锯齿） */
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='8'%20height='8'%20shape-rendering='crispEdges'%3E%3Crect%20width='2'%20height='2'%20fill='%23e4dccb'/%3E%3C/svg%3E");
+  color: var(--color-ink);
+  image-rendering: pixelated;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", Arial,
+    sans-serif;
+  line-height: 1.5;
+}
+
+/* 禁止图片光滑缩放 */
+img {
+  image-rendering: pixelated;
+}
+
+/* ===== 像素卡片：2px 墨线描边 + 硬边纯色投影（无模糊、无圆角） ===== */
+.pix-card {
+  background: var(--color-paper-card);
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0 rgba(28, 25, 17, 0.18);
+}
+.pix-shadow-strong {
+  box-shadow: 6px 6px 0 rgba(28, 25, 17, 0.18);
+}
+.pix-tilt-a {
+  box-shadow: 5px 4px 0 rgba(28, 25, 17, 0.18);
+}
+.pix-tilt-b {
+  box-shadow: 4px 5px 0 rgba(28, 25, 17, 0.18);
+}
+
+/* 便签底色（浅色轮换） */
+.note-yellow {
+  background: var(--color-note-yellow);
+}
+.note-green {
+  background: var(--color-note-green);
+}
+.note-blue {
+  background: var(--color-note-blue);
+}
+.note-gold {
+  background: var(--color-note-gold);
+}
+
+/* ===== 像素按钮：暖橙红点睛，硬边投影，steps 步进过渡 ===== */
+.pix-btn {
+  background: var(--color-accent);
+  color: #faf6ef;
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0 rgba(28, 25, 17, 0.18);
+  font-family: var(--font-pixel);
+  cursor: pointer;
+  transition: transform 0.12s steps(4), box-shadow 0.12s steps(4);
+}
+.pix-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0 rgba(28, 25, 17, 0.18);
+}
+.pix-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 2px 2px 0 rgba(28, 25, 17, 0.18);
+}
+.pix-btn:disabled {
+  background: #d9d3c7;
+  color: #9a948a;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ===== 像素徽章：便签黄底 + 墨线描边 + 硬边投影，直角无胶囊 ===== */
+.pix-badge {
+  display: inline-block;
+  background: var(--color-note-yellow);
+  border: 2px solid var(--color-ink);
+  box-shadow: 2px 2px 0 rgba(28, 25, 17, 0.18);
+  font-family: var(--font-pixel);
+}
+
+/* ===== 像素胶带贴纸：强调色点睛，轴对齐不旋转 ===== */
+.pix-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 16px;
+  background: rgba(232, 99, 74, 0.92);
+  border: 2px solid var(--color-ink);
+  box-shadow: 2px 2px 0 rgba(28, 25, 17, 0.18);
+}
+
+/* ===== 新便签入场：轻微弹入（steps 分段，非平滑） ===== */
+@keyframes pix-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pix-pop {
+  animation: pix-pop 0.22s steps(4);
+}
+
+/* 便签 hover：回正并上移 2px（steps 步进） */
+.note-hover {
+  transition: transform 0.12s steps(4);
+}
+.note-hover:hover {
+  transform: translateY(-2px);
 }
